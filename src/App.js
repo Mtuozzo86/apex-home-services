@@ -52,7 +52,8 @@ export default function App() {
   );
 
   function handleLeadStatusFilter(status) {
-    console.log(status)
+    let selectedFilter = filtered.filter(lead => lead.status === status)
+    
   }
 
   return (
