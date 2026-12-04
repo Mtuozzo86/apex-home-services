@@ -11,6 +11,7 @@ export default function App() {
   const [selectedLead, setSelectedLead] = useState(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All Statuses");
+ 
 
   function handleAddLead(newLead) {
     setLeads((prev) => [
@@ -51,9 +52,17 @@ export default function App() {
       lead.name.toLowerCase().includes(search.toLowerCase()) ||
       lead.email.toLowerCase().includes(search.toLowerCase()),
   );
-  let selectedFilter = filtered.filter((lead) => lead.status === statusFilter);
+let selectedFilter = filtered.filter((lead) => {
+      lead.status === statusFilter;
+    });
+    console.log(selectedFilter)
+
   function handleLeadStatusFilter(status) {
-    setStatusFilter(status);
+    setStatusFilter(status)
+    // let selectedFilter = filtered.filter((lead) => {
+    //   lead.status === statusFilter;
+    // });
+    
   }
 
   return (
@@ -69,7 +78,7 @@ export default function App() {
       <LeadsList
         onDeleteLead={handleDeleteLead}
         onEditLead={handleEditLead}
-        leads={selectedFilter}
+        leads={filtered}
         onUpdateStatus={handleUpdateStatus}
       />
     </div>
