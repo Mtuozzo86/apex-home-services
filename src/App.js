@@ -5,6 +5,7 @@ import LeadsList from "./components/LeadsList";
 import LeadForm from "./components/LeadForm";
 import SearchLead from "./components/SearchLead";
 import FilterLeadStatus from "./components/FilterLeadStatus";
+import DashboardMetrics from "./components/DashboardMetrics";
 
 export default function App() {
   const [leads, setLeads] = useState(initialLeads);
@@ -66,6 +67,7 @@ export default function App() {
 
   return (
     <div className="App">
+      <DashboardMetrics leads={leads}/>
       <LeadForm
         selectedLead={selectedLead}
         onSubmitLeadForm={handleAddLead}
