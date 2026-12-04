@@ -4,6 +4,7 @@ import initialLeads from "./data/initialLeads";
 import LeadsList from "./components/LeadsList";
 import LeadForm from "./components/LeadForm";
 import SearchLead from "./components/SearchLead";
+import FilterLeadStatus from "./components/FilterLeadStatus";
 
 export default function App() {
   const [leads, setLeads] = useState(initialLeads);
@@ -50,7 +51,9 @@ export default function App() {
       lead.email.toLowerCase().includes(search.toLowerCase()),
   );
 
-  // adding a git ignore
+  function handleLeadStatusFilter(status) {
+    console.log(status)
+  }
 
   return (
     <div className="App">
@@ -59,7 +62,9 @@ export default function App() {
         onSubmitLeadForm={handleAddLead}
         onUpdateLead={handleUpdatedLead}
       />
+
       <SearchLead onSearch={handleSearch} />
+      <FilterLeadStatus onStatusSelect={handleLeadStatusFilter} />
       <LeadsList
         onDeleteLead={handleDeleteLead}
         onEditLead={handleEditLead}
