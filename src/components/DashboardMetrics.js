@@ -7,13 +7,19 @@ function DashboardMetrics({ leads }) {
   return (
     <div className="stats-container">
       <div className="stat-card">
-        <p className="stat">Total Leads: <span className="stat-number">{totalLeads}</span></p>
+        <p className="stat">
+          Total Leads: <span className="stat-number">{totalLeads}</span>
+        </p>
       </div>
       <div className="stat-card">
-        <p className="stat">New Leads: <span className="stat-number">{newLeads}</span></p>
+        <p className="stat">
+          New Leads: <span className="stat-number">{newLeads}</span>
+        </p>
       </div>
       <div className="stat-card">
-        <p className="stat">Won Leads: <span className="stat-number">{wonLeads}</span></p>
+        <p className="stat">
+          Won Leads: <span className="stat-number">{wonLeads}</span>
+        </p>
       </div>
     </div>
   );
