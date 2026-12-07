@@ -41,7 +41,7 @@ export default function App() {
     if(newStatus === "Won"){
      let newCustomer = leads.find(lead => lead.id === id)
      if(customers.some(customer => customer.id === id) === false){
-      setCustomers([...customers, newCustomer])
+      setCustomers([...customers, {...newCustomer, address: 'adding an address'}])
      }
     }
 
