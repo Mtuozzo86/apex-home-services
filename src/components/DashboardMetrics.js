@@ -1,4 +1,4 @@
-import './DashboardMetrics.css'
+import "./DashboardMetrics.css";
 
 function DashboardMetrics({ leads }) {
   const totalLeads = leads.length;
@@ -6,9 +6,15 @@ function DashboardMetrics({ leads }) {
   const wonLeads = leads.filter((lead) => lead.status === "Won").length;
   return (
     <div className="stats-container">
-      <p>Total Leads: {totalLeads}</p>
-      <p>New Leads: {newLeads}</p>
-      <p>Won Leads: {wonLeads}</p>
+      <div className="stat-card">
+        <p>Total Leads: {totalLeads}</p>
+      </div>
+      <div className="stat-card">
+        <p>New Leads: {newLeads}</p>
+      </div>
+      <div className="stat-card">
+        <p>Won Leads: {wonLeads}</p>
+      </div>
     </div>
   );
 }
