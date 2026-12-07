@@ -12,7 +12,8 @@ export default function App() {
   const [selectedLead, setSelectedLead] = useState(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All Statuses");
-
+  const [customers, setCustomers] = useState([])
+  console.log(customers)
   function handleAddLead(newLead) {
     setLeads((prev) => [
       { id: crypto.randomUUID(), status: "New", ...newLead },
@@ -36,6 +37,15 @@ export default function App() {
   }
 
   function handleUpdateStatus(id, newStatus) {
+    //if a lead is set to won, add that object to customers
+    if(newStatus === "Won"){
+     let newCustomer = leads.find(lead => lead.id === id)
+     if(customers.some(customer => customer.id === id) === false){
+      setCustomers([...customers, newCustomer])
+     }
+    }
+
+    
     setLeads((prev) =>
       prev.map((lead) =>
         lead.id === id ? { ...lead, status: newStatus } : lead,
