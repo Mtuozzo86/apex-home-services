@@ -1,10 +1,9 @@
-import LeadCard from "./LeadCard"
+import ClientInfo from "./ClientInfo"
 
 function CustomerList({customers}){
     return (
         <>{customers.map(customer => (
-            
-            <p>{customer.name}</p>
+            <ClientInfo customer={customer}/>
         ))}</>
     )
 }
