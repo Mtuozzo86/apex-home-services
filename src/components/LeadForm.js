@@ -5,6 +5,7 @@ function LeadForm({ onSubmitLeadForm, selectedLead, onUpdateLead }) {
     email: "",
     phone: "",
     service: "",
+    address: ""
   });
 
   useEffect(() => {
@@ -65,6 +66,15 @@ function LeadForm({ onSubmitLeadForm, selectedLead, onUpdateLead }) {
         }
         type="text"
         value={leadFormData.service}
+      />
+      <input
+        placeholder="address"
+        
+        onChange={(e) =>
+          setLeadFormData({ ...leadFormData, address: e.target.value })
+        }
+        type="text"
+        value={leadFormData.address}
       />
       <button>Submit</button>
     </form>

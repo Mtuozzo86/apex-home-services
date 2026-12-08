@@ -5,6 +5,7 @@ function ClientInfo({customer}) {
         <p>{customer.phone}</p>
         <p>{customer.email}</p>
         <p>{customer.service}</p>
+        {customer.address && <p>{customer.address}</p>}
         </>
     )
 }
