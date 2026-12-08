@@ -28,6 +28,7 @@ function LeadForm({ onSubmitLeadForm, selectedLead, onUpdateLead }) {
           email: "",
           phone: "",
           service: "",
+          address: ""
         });
       }}
     >
