@@ -1,10 +1,10 @@
+import ClientInfo from "./ClientInfo"
+
 function LeadCard({ lead, onDeleteLead, onEditLead, onUpdateStatus }) {
   return (
     <div style={{ border: "1px solid black" }}>
-      <p>{lead.name}</p>
-      <p>{lead.email}</p>
-      <p>{lead.phone}</p>
-      <p>{lead.service}</p>
+      <ClientInfo customer={lead}/>
+  
       <p>{lead.status}</p>
       <select
         value={lead.status}
