@@ -6,14 +6,15 @@ import LeadForm from "./components/LeadForm";
 import SearchLead from "./components/SearchLead";
 import FilterLeadStatus from "./components/FilterLeadStatus";
 import DashboardMetrics from "./components/DashboardMetrics";
+import CustomerList from "./components/CustomerList"
 
 export default function App() {
   const [leads, setLeads] = useState(initialLeads);
   const [selectedLead, setSelectedLead] = useState(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All Statuses");
-  const [customers, setCustomers] = useState([])
-  console.log(customers)
+  const [customers, setCustomers] = useState([]);
+  console.log(customers);
   function handleAddLead(newLead) {
     setLeads((prev) => [
       { id: crypto.randomUUID(), status: "New", ...newLead },
@@ -38,14 +39,13 @@ export default function App() {
 
   function handleUpdateStatus(id, newStatus) {
     //if a lead is set to won, add that object to customers
-    if(newStatus === "Won"){
-     let newCustomer = leads.find(lead => lead.id === id)
-     if(customers.some(customer => customer.id === id) === false){
-      setCustomers([...customers, {...newCustomer, address: 'adding an address'}])
-     }
+    if (newStatus === "Won") {
+      let newCustomer = leads.find((lead) => lead.id === id);
+      if (customers.some((customer) => customer.id === id) === false) {
+        setCustomers((prev) => [...prev, { ...newCustomer, address: "" }]);
+      }
     }
 
-    
     setLeads((prev) =>
       prev.map((lead) =>
         lead.id === id ? { ...lead, status: newStatus } : lead,
@@ -69,7 +69,6 @@ export default function App() {
     }
     return lead.status === statusFilter;
   });
- 
 
   function handleLeadStatusFilter(status) {
     setStatusFilter(status);
@@ -77,7 +76,7 @@ export default function App() {
 
   return (
     <div className="App">
-      <DashboardMetrics leads={leads}/>
+      <DashboardMetrics leads={leads} />
       <LeadForm
         selectedLead={selectedLead}
         onSubmitLeadForm={handleAddLead}
@@ -92,6 +91,8 @@ export default function App() {
         leads={selectedFilter}
         onUpdateStatus={handleUpdateStatus}
       />
+      <h4>Customers Won</h4>
+      <CustomerList customers={customers}/>
     </div>
   );
 }
