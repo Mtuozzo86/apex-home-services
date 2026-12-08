@@ -3,6 +3,8 @@ function ClientInfo({customer}) {
         <>
         <p>{customer.name}</p>
         <p>{customer.phone}</p>
+        <p>{customer.email}</p>
+        <p>{customer.service}</p>
         </>
     )
 }
