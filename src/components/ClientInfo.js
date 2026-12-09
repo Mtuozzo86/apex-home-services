@@ -1,5 +1,5 @@
-function ClientInfo({customer, onUpdateCustomerAddress}) {
-    if(customer.status === "Won") console.log(customer.name, "client won")
+function ClientInfo({customer, onUpdateCustomerAddress, isCustomer}) {
+    console.log(isCustomer, customer.name)
     
     return(
         <>
