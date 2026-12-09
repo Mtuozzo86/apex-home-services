@@ -1,4 +1,4 @@
-function ClientInfo({customer}) {
+function ClientInfo({customer, onUpdateCustomerAddress}) {
     return(
         <>
         <p>{customer.name}</p>

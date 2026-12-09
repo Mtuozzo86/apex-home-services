@@ -6,7 +6,7 @@ import LeadForm from "./components/LeadForm";
 import SearchLead from "./components/SearchLead";
 import FilterLeadStatus from "./components/FilterLeadStatus";
 import DashboardMetrics from "./components/DashboardMetrics";
-import CustomerList from "./components/CustomerList"
+import CustomerList from "./components/CustomerList";
 
 export default function App() {
   const [leads, setLeads] = useState(initialLeads);
@@ -74,14 +74,12 @@ export default function App() {
     setStatusFilter(status);
   }
 
-  function handleUpdateCustomerAddress(customerToEdit){
-    const updatedCustomers = customers.map(customer => (
-      customer.id === customerToEdit.id ? customerToEdit : customer
-    ))
-    // setCustomers(updatedCustomers)
-    setCustomers(prev => prev.map(customer => (
-      customer.id === customerToEdit.id ? customerToEdit : customer
-    )))
+  function handleUpdateCustomerAddress(customerToEdit) {
+    setCustomers((prev) =>
+      prev.map((customer) =>
+        customer.id === customerToEdit.id ? customerToEdit : customer,
+      ),
+    );
   }
 
   return (
@@ -102,7 +100,7 @@ export default function App() {
         onUpdateStatus={handleUpdateStatus}
       />
       <h4>Customers Won</h4>
-      <CustomerList customers={customers}/>
+      <CustomerList customers={customers} onUpdateCustomerAddress={handleUpdateCustomerAddress}/>
     </div>
   );
 }
