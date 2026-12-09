@@ -74,6 +74,13 @@ export default function App() {
     setStatusFilter(status);
   }
 
+  function handleUpdateCustomerAddress(customerToEdit){
+    const updatedCustomers = customers.map(customer => (
+      customer.id === customerToEdit.id ? customerToEdit : customer
+    ))
+    setCustomers(updatedCustomers)
+  }
+
   return (
     <div className="App">
       <DashboardMetrics leads={leads} />
