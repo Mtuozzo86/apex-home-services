@@ -1,4 +1,6 @@
 function ClientInfo({customer, onUpdateCustomerAddress}) {
+    if(customer.status === "Won") console.log(customer.name, "client won")
+    
     return(
         <>
         <p>{customer.name}</p>
