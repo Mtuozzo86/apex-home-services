@@ -78,7 +78,10 @@ export default function App() {
     const updatedCustomers = customers.map(customer => (
       customer.id === customerToEdit.id ? customerToEdit : customer
     ))
-    setCustomers(updatedCustomers)
+    // setCustomers(updatedCustomers)
+    setCustomers(prev => prev.map(customer => (
+      customer.id === customerToEdit.id ? customerToEdit : customer
+    )))
   }
 
   return (
