@@ -1,5 +1,5 @@
 function ClientInfo({customer, onUpdateCustomerAddress, isCustomer}) {
-    console.log(isCustomer, customer.name)
+    
     
     return(
         <>
@@ -7,7 +7,8 @@ function ClientInfo({customer, onUpdateCustomerAddress, isCustomer}) {
         <p>{customer.phone}</p>
         <p>{customer.email}</p>
         <p>{customer.service}</p>
-        {customer.address && <p>{customer.address}</p>}
+        {isCustomer && customer.address}
+        
         </>
     )
 }
