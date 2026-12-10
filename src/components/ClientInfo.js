@@ -6,6 +6,7 @@ function ClientInfo({ customer, onUpdateCustomerAddress, isCustomer }) {
       <p>{customer.email}</p>
       <p>{customer.service}</p>
       {isCustomer && customer.address.length > 0 && <p>{customer.address}</p>}
+      {isCustomer && <button>edit address</button>}
     </>
   );
 }
