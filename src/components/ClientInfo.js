@@ -2,6 +2,10 @@ import { useState } from "react";
 
 function ClientInfo({ customer, onUpdateCustomerAddress, isCustomer }) {
   const [isEditing, setIsEditing] = useState(false);
+  const [address, setAddress] = useState(customer.address)
+
+
+
   return (
     <>
       <p>{customer.name}</p>
@@ -10,8 +14,11 @@ function ClientInfo({ customer, onUpdateCustomerAddress, isCustomer }) {
       <p>{customer.service}</p>
       {isCustomer &&
         (isEditing ? (
-          <><input type="text" placeholder="address" /><button onClick={() => setIsEditing(prev => !prev)}>close</button></>
-          
+          <>
+            <input onChange={(e) => setAddress(e.target.value)} value={address} type="text" placeholder="address" />
+            <button onClick={() => setIsEditing((prev) => !prev)}>close</button>
+            <button onClick={onUpdateCustomerAddress(address)}>save</button>
+          </>
         ) : (
           <>
             <p>{customer.address}</p>
@@ -20,16 +27,6 @@ function ClientInfo({ customer, onUpdateCustomerAddress, isCustomer }) {
             </button>
           </>
         ))}
-
-      {/* {isCustomer && customer.address.length > 0 ? (
-        !isEditing ? <p>{customer.address}</p> : <input type="text" placeholder="address" />
-      ) : (
-        <button onClick={() => setIsEditing((prev) => !prev)}>
-          edit address
-        </button>
-      )} */}
-      {/* {isCustomer && <button onClick={() => setIsEditing(prev => !prev)}>edit address</button>} */}
-      {/* {isEditing && <input type="text" placeholder="address" />} */}
     </>
   );
 }
