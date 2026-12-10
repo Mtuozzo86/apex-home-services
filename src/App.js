@@ -14,7 +14,8 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All Statuses");
   const [customers, setCustomers] = useState([]);
-  console.log(customers);
+ 
+  
   function handleAddLead(newLead) {
     setLeads((prev) => [
       { id: crypto.randomUUID(), status: "New", ...newLead },
@@ -74,10 +75,11 @@ export default function App() {
     setStatusFilter(status);
   }
 
-  function handleUpdateCustomerAddress(customerToEdit) {
+  function handleUpdateCustomerAddress(customerToEdit, newAddress) {
+    console.log(customerToEdit, newAddress)
     setCustomers((prev) =>
       prev.map((customer) =>
-        customer.id === customerToEdit.id ? customerToEdit : customer,
+        customer.id === customerToEdit.id ? {...customerToEdit, address: newAddress} : customer,
       ),
     );
   }

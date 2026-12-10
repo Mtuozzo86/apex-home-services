@@ -2,9 +2,7 @@ import { useState } from "react";
 
 function ClientInfo({ customer, onUpdateCustomerAddress, isCustomer }) {
   const [isEditing, setIsEditing] = useState(false);
-  const [address, setAddress] = useState(customer.address)
-
-
+  const [address, setAddress] = useState(customer.address);
 
   return (
     <>
@@ -15,9 +13,21 @@ function ClientInfo({ customer, onUpdateCustomerAddress, isCustomer }) {
       {isCustomer &&
         (isEditing ? (
           <>
-            <input onChange={(e) => setAddress(e.target.value)} value={address} type="text" placeholder="address" />
+            <input
+              onChange={(e) => setAddress(e.target.value)}
+              value={address}
+              type="text"
+              placeholder="address"
+            />
             <button onClick={() => setIsEditing((prev) => !prev)}>close</button>
-            <button onClick={onUpdateCustomerAddress(address)}>save</button>
+            <button
+              onClick={() => {
+                (onUpdateCustomerAddress(customer, address),
+                  setIsEditing(false));
+              }}
+            >
+              save
+            </button>
           </>
         ) : (
           <>
