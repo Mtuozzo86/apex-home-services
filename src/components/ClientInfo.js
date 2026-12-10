@@ -10,10 +10,15 @@ function ClientInfo({ customer, onUpdateCustomerAddress, isCustomer }) {
       <p>{customer.service}</p>
       {isCustomer &&
         (isEditing ? (
-          <input type="text" placeholder="address" />
-        ) : (
-          <><p>{customer.address}</p><button onClick={() => setIsEditing(prev => !prev)}>edit address</button></>
+          <><input type="text" placeholder="address" /><button onClick={() => setIsEditing(prev => !prev)}>close</button></>
           
+        ) : (
+          <>
+            <p>{customer.address}</p>
+            <button onClick={() => setIsEditing((prev) => !prev)}>
+              edit address
+            </button>
+          </>
         ))}
 
       {/* {isCustomer && customer.address.length > 0 ? (
