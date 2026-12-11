@@ -22,8 +22,8 @@ function ClientInfo({ customer, onUpdateCustomerAddress, isCustomer }) {
             <button onClick={() => setIsEditing((prev) => !prev)}>close</button>
             <button
               onClick={() => {
-                (onUpdateCustomerAddress(customer, address),
-                  setIsEditing(false));
+                onUpdateCustomerAddress(customer, address)
+                setIsEditing(false);
               }}
             >
               save
