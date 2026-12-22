@@ -7,7 +7,7 @@ function CustomerList({ customers, onUpdateCustomerAddress }) {
   console.log(search)
 
   let filtered = customers.filter(customer => {
-    return customer.name.toLowerCase().includes(search.toLowerCase())
+    return customer.name.toLowerCase().includes(search.toLowerCase()) || customer.email.toLowerCase().includes(search.toLowerCase())
   })
 
   console.log('filtered: ', filtered)
