@@ -3,10 +3,11 @@ import ClientInfo from "./ClientInfo";
 
 function CustomerList({ customers, onUpdateCustomerAddress }) {
   const [search, setSearch] = useState("");
-
+  
   let filtered = customers.filter(customer => {
     return customer.name.toLowerCase().includes(search.toLowerCase()) || customer.email.toLowerCase().includes(search.toLowerCase())
   })
+  console.log('sorting', filtered.sort((a,b) => a.name.localeCompare(b.name)))
 
   function handleSearch(e){
     setSearch(e.target.value)
