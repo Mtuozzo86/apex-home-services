@@ -21,7 +21,7 @@ function ClientInfo({ customer, onUpdateCustomerAddress, isCustomer }) {
             />
             <button
               onClick={() => {
-                setIsEditing((prev) => !prev)
+                setIsEditing((prev) => false)
                 setAddress(customer.address)
               }}
             >
