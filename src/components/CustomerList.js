@@ -15,7 +15,7 @@ function CustomerList({ customers, onUpdateCustomerAddress }) {
   return (
     <>
       <div>search customers</div>
-      <div><input value={search} type="text" onChange={handleSearch}/></div>
+      <div><input value={search} type="text" onChange={handleSearch}/><button onClick={() => setSearch('')}>clear</button></div>
       {filtered.map((customer) => (
         <ClientInfo
           key={customer.id}
