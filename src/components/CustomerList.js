@@ -6,8 +6,7 @@ function CustomerList({ customers, onUpdateCustomerAddress }) {
   
   let filtered = customers.filter(customer => {
     return customer.name.toLowerCase().includes(search.toLowerCase()) || customer.email.toLowerCase().includes(search.toLowerCase())
-  })
-  console.log('sorting', filtered.sort((a,b) => a.name.localeCompare(b.name)))
+  }).sort((a,b) => a.name.localeCompare(b.name))
 
   function handleSearch(e){
     setSearch(e.target.value)
