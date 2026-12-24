@@ -3,6 +3,7 @@ import ClientInfo from "./ClientInfo";
 
 function CustomerList({ customers, onUpdateCustomerAddress }) {
   const [search, setSearch] = useState("");
+  const [sortDirection, setSortDirection] = useState("asc")
 
   let filtered = customers
     .filter((customer) => {
@@ -10,8 +11,15 @@ function CustomerList({ customers, onUpdateCustomerAddress }) {
         customer.name.toLowerCase().includes(search.toLowerCase()) ||
         customer.email.toLowerCase().includes(search.toLowerCase())
       );
+    }).sort((a, b) => {
+      if(sortDirection === "asc"){
+       return a.name.localeCompare(b.name)
+      } else if (sortDirection === "desc"){
+        return b.name.localeCompare(a.name)
+      } else if(sortDirection === null) return
+      
+    
     })
-    .sort((a, b) => b.name.localeCompare(a.name));
 
   function handleSearch(e) {
     setSearch(e.target.value);
